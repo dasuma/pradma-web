@@ -6,6 +6,7 @@ export const APP_ROUTES = {
   clients: '/pradma/clients',
   establishments: '/pradma/establishments',
   invoices: '/pradma/invoices',
+  payments: '/pradma/payments',
   activityCategories: '/pradma/activity-categories',
   users: '/pradma/users',
   migrations: '/pradma/migrations',

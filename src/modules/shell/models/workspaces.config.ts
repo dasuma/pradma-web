@@ -1,4 +1,5 @@
 import {
+  RiBankCardLine,
   RiBillLine,
   RiBuildingLine,
   RiBuilding4Line,
@@ -30,6 +31,7 @@ export const workspaces: Workspace[] = [
         href: APP_ROUTES.invoices,
         icon: RiBillLine
       },
+      { kind: 'item', key: 'payments', href: APP_ROUTES.payments, icon: RiBankCardLine },
       // Parámetros: valores de referencia del cálculo. Se agrupan para que
       // la operación diaria (arriba) no compita con la configuración anual.
       {
