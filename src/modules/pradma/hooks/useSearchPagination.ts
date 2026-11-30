@@ -1,11 +1,10 @@
 'use client';
 
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
+import { buildPageNumbers } from '@/utils/pagination';
 import type { SearchRequest, SearchFilter } from '../types/search.types';
 
 const DEFAULT_LIMIT = 10;
-const MAX_VISIBLE_PAGES = 7;
-const ELLIPSIS = -1;
 
 interface UseSearchPaginationOptions {
   defaultSort?: string;
@@ -26,33 +25,6 @@ interface UseSearchPaginationReturn {
   pageNumbers: number[];
   total: number;
   pageSize: number;
-}
-
-function buildPageNumbers(current: number, total: number): number[] {
-  if (total <= MAX_VISIBLE_PAGES) {
-    return Array.from({ length: total }, (_, i) => i + 1);
-  }
-
-  const pages: number[] = [1];
-
-  if (current > 3) {
-    pages.push(ELLIPSIS);
-  }
-
-  const start = Math.max(2, current - 1);
-  const end = Math.min(total - 1, current + 1);
-
-  for (let i = start; i <= end; i++) {
-    pages.push(i);
-  }
-
-  if (current < total - 2) {
-    pages.push(ELLIPSIS);
-  }
-
-  pages.push(total);
-
-  return pages;
 }
 
 export function useSearchPagination(

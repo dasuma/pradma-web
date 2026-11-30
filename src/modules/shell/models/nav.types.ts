@@ -3,6 +3,7 @@ export type NavItemKey =
   | 'clients'
   | 'establishments'
   | 'invoices'
+  | 'payments'
   | 'activityCategories'
   | 'users'
   | 'migrations'
